@@ -58,7 +58,6 @@
   font-family: var(--font-mono);
 }
 
-/* Brushed steel & crimson typography treatments */
 .text-metallic {
   background: linear-gradient(
     180deg,
@@ -84,7 +83,6 @@
   color: transparent;
 }
 
-/* Editorial sharp cinema panel (Image 1 hairline geometry + Image 2 crimson obsidian) */
 .cinematic-glass {
   background: linear-gradient(
     160deg,
@@ -123,7 +121,6 @@
   pointer-events: none;
 }
 
-/* Corner registration brackets inspired by Image 1 brand badge */
 .corner-brackets {
   position: relative;
 }
@@ -151,13 +148,11 @@
   border-right: 1.5px solid rgba(255, 36, 50, 0.85);
 }
 
-/* Vertical rotated editorial cinema text */
 .writing-vertical {
   writing-mode: vertical-rl;
   transform: rotate(180deg);
 }
 
-/* Subtle hexagonal matrix pattern */
 .hex-grid-bg {
   background-image:
     radial-gradient(circle at 50% 50%, rgba(255, 36, 50, 0.08) 0%, transparent 65%),
@@ -177,7 +172,6 @@
     );
 }
 
-/* Subtle film grain overlay */
 .film-grain {
   pointer-events: none;
   position: fixed;
@@ -188,7 +182,6 @@
   background-size: 4px 4px;
 }
 
-/* Atmospheric crimson scanlines */
 .holo-scanlines {
   background-image: repeating-linear-gradient(
     to bottom,
@@ -199,7 +192,6 @@
   );
 }
 
-/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 5px;
   height: 5px;

@@ -61,22 +61,18 @@ function HexPanel({ position, rotation = [0, 0, 0], scale = 1 }) {
   return (
     <Float speed={1.2} rotationIntensity={0.18} floatIntensity={0.35}>
       <group position={position} rotation={rotation} scale={scale}>
-        {/* Outer glowing hexagon wireframe */}
         <mesh>
           <ringGeometry args={[0.82, 0.86, 6]} />
           <meshBasicMaterial color="#ff2432" transparent opacity={0.75} side={THREE.DoubleSide} />
         </mesh>
-        {/* Inner translucent hexagon fill */}
         <mesh>
           <circleGeometry args={[0.81, 6]} />
           <meshBasicMaterial color="#ff1e2d" transparent opacity={0.08} side={THREE.DoubleSide} />
         </mesh>
-        {/* Inner concentric hex */}
         <mesh>
           <ringGeometry args={[0.42, 0.44, 6]} />
           <meshBasicMaterial color="#ff5742" transparent opacity={0.5} side={THREE.DoubleSide} />
         </mesh>
-        {/* Core crimson spark */}
         <mesh>
           <circleGeometry args={[0.07, 6]} />
           <meshBasicMaterial color="#ff7a7a" side={THREE.DoubleSide} />
@@ -97,16 +93,10 @@ function MonolithTower({ position, height = 5.4, width = 1.15 }) {
 
   return (
     <group position={position}>
-      {/* Main dark obsidian monolith chassis */}
       <mesh>
         <boxGeometry args={[width, height, width * 0.85]} />
-        <meshStandardMaterial
-          color="#0a0a0e"
-          metalness={0.88}
-          roughness={0.28}
-        />
+        <meshStandardMaterial color="#0a0a0e" metalness={0.88} roughness={0.28} />
       </mesh>
-      {/* Vertical glowing crimson energy slit */}
       <mesh position={[0, 0, width * 0.43]}>
         <boxGeometry args={[width * 0.14, height * 0.84, 0.04]} />
         <meshStandardMaterial
@@ -116,7 +106,6 @@ function MonolithTower({ position, height = 5.4, width = 1.15 }) {
           emissiveIntensity={1.6}
         />
       </mesh>
-      {/* Thin silver-red structural trim ribs */}
       {[-1.5, -0.5, 0.5, 1.5].map((y) => (
         <mesh key={y} position={[0, y, width * 0.43]}>
           <boxGeometry args={[width * 0.72, 0.025, 0.03]} />
@@ -138,12 +127,10 @@ function CrimsonChamber() {
 
   return (
     <group position={[1.7, -0.2, -3.2]}>
-      {/* Three Towering Monoliths inspired by Image 2 */}
       <MonolithTower position={[0, 0.5, -1.2]} height={6.2} width={1.45} />
       <MonolithTower position={[-2.15, 0.2, -0.4]} height={5.2} width={1.1} />
       <MonolithTower position={[2.15, 0.2, -0.4]} height={5.2} width={1.1} />
 
-      {/* Command Floor Holographic Ring */}
       <group position={[0, -2.35, 0.8]} rotation={[-Math.PI / 2, 0, 0]}>
         <mesh ref={floorRingRef}>
           <ringGeometry args={[1.55, 1.66, 6]} />
@@ -159,13 +146,11 @@ function CrimsonChamber() {
         </mesh>
       </group>
 
-      {/* Overhead Halo Ring */}
       <mesh position={[0, 3.6, -0.5]} rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[3.4, 0.025, 12, 96]} />
         <meshBasicMaterial color="#ff3b47" transparent opacity={0.65} />
       </mesh>
 
-      {/* Floating Hexagonal Holograms */}
       <HexPanel position={[-3.3, 1.2, 1.2]} rotation={[0, 0.45, 0]} scale={0.9} />
       <HexPanel position={[-2.5, -0.7, 1.9]} rotation={[0, 0.35, 0]} scale={0.65} />
       <HexPanel position={[3.2, 1.3, 1.0]} rotation={[0, -0.45, 0]} scale={0.95} />

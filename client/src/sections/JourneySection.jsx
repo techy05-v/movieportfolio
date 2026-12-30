@@ -2,8 +2,8 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Calendar, CheckCircle2, Layers3, Terminal } from 'lucide-react'
-import { resumeData } from '../../data/resumeData'
-import { useMotionPreferences } from '../../hooks/useMotionPreferences'
+import { resumeData } from '../data/resumeData'
+import { useMotionPreferences } from '../hooks/useMotionPreferences'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -11,11 +11,7 @@ function CompanyVisual({ theme }) {
   if (theme === 'enterprise-grid') {
     return (
       <div className="relative h-56 sm:h-64 w-full overflow-hidden bg-[#060508] border border-white/15 p-5 flex flex-col justify-between holo-scanlines hex-grid-bg">
-        <svg
-          viewBox="0 0 420 180"
-          className="absolute inset-0 h-full w-full opacity-80"
-          aria-hidden="true"
-        >
+        <svg viewBox="0 0 420 180" className="absolute inset-0 h-full w-full opacity-80" aria-hidden="true">
           <defs>
             <linearGradient id="anvinCrimson" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stopColor="#991b1b" stopOpacity="0.2" />
@@ -32,11 +28,7 @@ function CompanyVisual({ theme }) {
           <path d="M 45 125 Q 130 45 210 90 T 375 60" fill="none" stroke="url(#anvinCrimson)" strokeWidth="2.5" />
           <path d="M 45 140 Q 150 115 240 120 T 375 110" fill="none" stroke="#ff2432" strokeOpacity="0.4" strokeWidth="1.5" strokeDasharray="4 4" />
           {[
-            [45, 125],
-            [140, 78],
-            [210, 90],
-            [300, 82],
-            [375, 60],
+            [45, 125], [140, 78], [210, 90], [300, 82], [375, 60],
           ].map(([cx, cy], i) => (
             <g key={i}>
               <circle cx={cx} cy={cy} r="10" fill="#ff2432" fillOpacity="0.18" />
@@ -64,11 +56,7 @@ function CompanyVisual({ theme }) {
 
   return (
     <div className="relative h-56 sm:h-64 w-full overflow-hidden bg-[#060508] border border-white/15 p-5 flex flex-col justify-between holo-scanlines hex-grid-bg">
-      <svg
-        viewBox="0 0 420 180"
-        className="absolute inset-0 h-full w-full opacity-80"
-        aria-hidden="true"
-      >
+      <svg viewBox="0 0 420 180" className="absolute inset-0 h-full w-full opacity-80" aria-hidden="true">
         <defs>
           <radialGradient id="agromisRed" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="#ff2432" stopOpacity="0.34" />
@@ -76,20 +64,8 @@ function CompanyVisual({ theme }) {
           </radialGradient>
         </defs>
         <circle cx="210" cy="90" r="78" fill="url(#agromisRed)" />
-        <polygon
-          points="210,32 260,61 260,119 210,148 160,119 160,61"
-          fill="none"
-          stroke="#ff2432"
-          strokeOpacity="0.55"
-          strokeWidth="1.5"
-        />
-        <polygon
-          points="210,56 239,73 239,107 210,124 181,107 181,73"
-          fill="none"
-          stroke="#ff6b74"
-          strokeOpacity="0.55"
-          strokeDasharray="3 4"
-        />
+        <polygon points="210,32 260,61 260,119 210,148 160,119 160,61" fill="none" stroke="#ff2432" strokeOpacity="0.55" strokeWidth="1.5" />
+        <polygon points="210,56 239,73 239,107 210,124 181,107 181,73" fill="none" stroke="#ff6b74" strokeOpacity="0.55" strokeDasharray="3 4" />
         <line x1="70" y1="90" x2="160" y2="90" stroke="#ff2432" strokeOpacity="0.5" strokeWidth="1.5" />
         <line x1="260" y1="90" x2="350" y2="90" stroke="#ff2432" strokeOpacity="0.5" strokeWidth="1.5" />
         <circle cx="210" cy="90" r="6" fill="#ff2432" />
@@ -166,7 +142,6 @@ export function JourneySection() {
       className="relative py-28 sm:py-36 px-4 sm:px-8 overflow-hidden"
     >
       <div className="mx-auto max-w-7xl">
-        {/* Header */}
         <div className="max-w-4xl mb-16 border-b border-white/12 pb-6">
           <p className="font-mono-tech text-[11px] uppercase tracking-[0.3em] text-[#ff4d57]">
             Chapter 04 // The Journey
@@ -179,12 +154,8 @@ export function JourneySection() {
           </p>
         </div>
 
-        {/* Scroll-controlled Timeline */}
         <div className="relative pl-6 sm:pl-12">
-          <div
-            aria-hidden="true"
-            className="absolute left-2 sm:left-4 top-2 bottom-2 w-px bg-white/12"
-          />
+          <div aria-hidden="true" className="absolute left-2 sm:left-4 top-2 bottom-2 w-px bg-white/12" />
           <div
             ref={beamRef}
             aria-hidden="true"

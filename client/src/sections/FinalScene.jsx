@@ -1,17 +1,9 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import {
-  Check,
-  Copy,
-  Download,
-  ExternalLink,
-  Mail,
-  Phone,
-  Send,
-} from 'lucide-react'
-import { resumeData } from '../../data/resumeData'
-import { MagneticButton } from '../ui/MagneticButton'
-import { MonogramEmblem } from '../ui/MonogramEmblem'
+import { Check, Copy, Download, ExternalLink, Mail, Phone, Send } from 'lucide-react'
+import { resumeData } from '../data/resumeData'
+import { MagneticButton } from '../components/ui/MagneticButton'
+import { MonogramEmblem } from '../components/ui/MonogramEmblem'
 
 export function FinalScene() {
   const [formData, setFormData] = useState({
@@ -67,14 +59,12 @@ export function FinalScene() {
       data-chapter="finale"
       className="relative pt-28 sm:pt-36 pb-20 px-4 sm:px-8 overflow-hidden hex-grid-bg"
     >
-      {/* Volumetric Crimson Spotlight */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-[480px] w-[820px] bg-[radial-gradient(ellipse_at_center,rgba(255,36,50,0.22)_0%,transparent_68%)] blur-3xl"
       />
 
       <div className="relative z-10 mx-auto max-w-7xl">
-        {/* Massive Cinematic Heading */}
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -94,9 +84,7 @@ export function FinalScene() {
           </p>
         </motion.div>
 
-        {/* Contact Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Direct Channels */}
           <div className="lg:col-span-5 space-y-5">
             <div className="cinematic-glass cinematic-border-glow p-6 sm:p-8 space-y-6">
               <div className="border-b border-white/12 pb-4">
@@ -108,7 +96,6 @@ export function FinalScene() {
                 </h3>
               </div>
 
-              {/* Email */}
               <div className="bg-white/[0.03] border border-white/12 p-4 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="bg-[#ff2432]/15 p-2.5 text-[#ff6b74] border border-[#ff2432]/35">
@@ -137,7 +124,6 @@ export function FinalScene() {
                 </button>
               </div>
 
-              {/* Optional Phone Contact */}
               <div className="bg-white/[0.03] border border-white/12 p-4 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <div className="bg-[#ff2432]/15 p-2.5 text-[#ff6b74] border border-[#ff2432]/35">
@@ -168,7 +154,6 @@ export function FinalScene() {
                 </button>
               </div>
 
-              {/* Résumé Download */}
               <div className="pt-2">
                 <MagneticButton
                   variant="primary"
@@ -208,7 +193,6 @@ export function FinalScene() {
             </div>
           </div>
 
-          {/* Professional Contact Form */}
           <div className="lg:col-span-7">
             <form
               onSubmit={handleSubmit}
@@ -308,7 +292,6 @@ export function FinalScene() {
           </div>
         </div>
 
-        {/* Cinematic End Credits Animation */}
         <footer className="mt-28 pt-16 border-t border-white/12 text-center">
           <motion.div
             initial={{ opacity: 0, y: 28 }}
@@ -327,7 +310,6 @@ export function FinalScene() {
             <p className="font-mono-tech text-xs sm:text-sm uppercase tracking-[0.4em] text-[#c8cdd6]">
               {resumeData.finale.credits[2]}
             </p>
-            {/* Signature Horizontal Glowing Crimson Optical Lens Flare */}
             <div className="relative flex items-center justify-center w-full max-w-md h-5 mt-1" aria-hidden="true">
               <div className="h-[2px] w-64 bg-gradient-to-r from-transparent via-[#ff2432] to-transparent shadow-[0_0_20px_#ff2432]" />
               <div className="absolute h-2 w-20 rounded-full bg-[#ff4d57] blur-md opacity-85" />

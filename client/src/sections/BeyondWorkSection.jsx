@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { Car, Compass, Globe2, Music } from 'lucide-react'
-import { resumeData } from '../../data/resumeData'
+import { resumeData } from '../data/resumeData'
 
 const INTEREST_ICONS = {
   music: Music,
@@ -95,7 +95,6 @@ export function BeyondWorkSection() {
           </p>
         </div>
 
-        {/* Full-Width Sharp Editorial Panels */}
         <div className="space-y-5">
           {resumeData.beyondWork.interests.map((interest, idx) => {
             const Icon = INTEREST_ICONS[interest.id] || Compass
@@ -128,7 +127,6 @@ export function BeyondWorkSection() {
           })}
         </div>
 
-        {/* Languages Known Banner */}
         <motion.div
           initial={{ opacity: 0, y: 22 }}
           whileInView={{ opacity: 1, y: 0 }}

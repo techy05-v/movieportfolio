@@ -1,12 +1,12 @@
 import { Suspense, lazy } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowDown, Briefcase, Compass, Download, Mail, MapPin } from 'lucide-react'
-import { resumeData } from '../../data/resumeData'
-import { useMotionPreferences } from '../../hooks/useMotionPreferences'
-import { MagneticButton } from '../ui/MagneticButton'
-import { WebGLErrorBoundary } from '../ui/WebGLErrorBoundary'
+import { resumeData } from '../data/resumeData'
+import { useMotionPreferences } from '../hooks/useMotionPreferences'
+import { MagneticButton } from '../components/ui/MagneticButton'
+import { WebGLErrorBoundary } from '../components/ui/WebGLErrorBoundary'
 
-const HeroBackdrop3D = lazy(() => import('../three/HeroBackdrop3D'))
+const HeroBackdrop3D = lazy(() => import('../components/three/HeroBackdrop3D'))
 
 export function HeroProtagonist({ onExplore, onContact }) {
   const { useLightweight } = useMotionPreferences()
@@ -17,7 +17,6 @@ export function HeroProtagonist({ onExplore, onContact }) {
       data-chapter="protagonist"
       className="relative min-h-screen flex items-center justify-center overflow-hidden pt-28 pb-16 px-4 sm:px-8"
     >
-      {/* 3D Crimson Monolith Chamber on desktop, lightweight atmospheric crimson gradient on mobile */}
       {!useLightweight ? (
         <WebGLErrorBoundary
           fallback={
@@ -42,7 +41,6 @@ export function HeroProtagonist({ onExplore, onContact }) {
         />
       )}
 
-      {/* Atmospheric Vignette */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#050507]/70 via-transparent to-[#050507]"
@@ -52,10 +50,8 @@ export function HeroProtagonist({ onExplore, onContact }) {
         className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#050507]/85 via-[#050507]/45 to-transparent"
       />
 
-      {/* Foreground Editorial Content */}
       <div className="relative z-10 mx-auto max-w-7xl w-full">
         <div className="max-w-4xl">
-          {/* Chapter Tag */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -68,7 +64,6 @@ export function HeroProtagonist({ onExplore, onContact }) {
             </span>
           </motion.div>
 
-          {/* Massive Condensed Cinema Headline */}
           <motion.h1
             initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
@@ -79,7 +74,6 @@ export function HeroProtagonist({ onExplore, onContact }) {
             <span className="text-crimson-gradient">INTO REALITY.</span>
           </motion.h1>
 
-          {/* Protagonist Identity Strip */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -110,7 +104,6 @@ export function HeroProtagonist({ onExplore, onContact }) {
             </span>
           </motion.div>
 
-          {/* Narrative Summary */}
           <motion.p
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -120,7 +113,6 @@ export function HeroProtagonist({ onExplore, onContact }) {
             {resumeData.protagonist.focusSummary}
           </motion.p>
 
-          {/* Animated Magnetic CTAs */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -148,7 +140,6 @@ export function HeroProtagonist({ onExplore, onContact }) {
           </motion.div>
         </div>
 
-        {/* Sharp Editorial Architectural Metadata Grid */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
@@ -168,7 +159,6 @@ export function HeroProtagonist({ onExplore, onContact }) {
         </motion.div>
       </div>
 
-      {/* Scroll Prompt */}
       <motion.button
         type="button"
         onClick={onExplore}

@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Cpu, Database, Layers, Terminal } from 'lucide-react'
-import { resumeData } from '../../data/resumeData'
-import { useMotionPreferences } from '../../hooks/useMotionPreferences'
+import { resumeData } from '../data/resumeData'
+import { useMotionPreferences } from '../hooks/useMotionPreferences'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -86,7 +86,6 @@ export function OriginStory() {
       />
 
       <div className="mx-auto max-w-7xl">
-        {/* Header */}
         <div className="origin-reveal mb-14 max-w-4xl border-b border-white/12 pb-6">
           <p className="font-mono-tech text-[11px] uppercase tracking-[0.3em] text-[#ff4d57]">
             Chapter 02 // The Origin
@@ -99,9 +98,7 @@ export function OriginStory() {
           </p>
         </div>
 
-        {/* Two-column narrative + sharp architectural blueprint */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Narrative */}
           <div className="lg:col-span-6 space-y-6">
             {resumeData.origin.paragraphs.map((text, idx) => (
               <div
@@ -133,7 +130,6 @@ export function OriginStory() {
             </div>
           </div>
 
-          {/* Interactive Code & Database Architecture Visual */}
           <div className="origin-reveal lg:col-span-6">
             <div className="cinematic-glass cinematic-border-glow p-5 sm:p-7">
               <div className="flex items-center justify-between border-b border-white/12 pb-4 mb-5">
@@ -190,7 +186,6 @@ export function OriginStory() {
                 })}
               </div>
 
-              {/* Live Code / SQL Preview */}
               <div className="mt-5 bg-[#040406] border border-white/12 overflow-hidden">
                 <div className="flex items-center justify-between px-4 py-2.5 bg-white/[0.03] border-b border-white/10">
                   <div className="flex items-center gap-1.5">

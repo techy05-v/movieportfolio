@@ -62,7 +62,6 @@ function Constellation({ activeCategoryId, selectedSkill, onSelectSkill }) {
 
   return (
     <group ref={groupRef}>
-      {/* Central Obsidian-Crimson Core */}
       <mesh>
         <octahedronGeometry args={[0.58, 0]} />
         <meshStandardMaterial
@@ -78,7 +77,6 @@ function Constellation({ activeCategoryId, selectedSkill, onSelectSkill }) {
         <meshBasicMaterial color="#ff4d3d" wireframe transparent opacity={0.42} />
       </mesh>
 
-      {/* Hexagonal Crimson Orbital Rings */}
       <mesh rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[2.8, 0.012, 6, 6]} />
         <meshBasicMaterial color="#ff2432" transparent opacity={0.48} />
@@ -88,7 +86,6 @@ function Constellation({ activeCategoryId, selectedSkill, onSelectSkill }) {
         <meshBasicMaterial color="#f87171" transparent opacity={0.28} />
       </mesh>
 
-      {/* Neural Connection Beams */}
       <lineSegments>
         <bufferGeometry>
           <bufferAttribute
@@ -101,7 +98,6 @@ function Constellation({ activeCategoryId, selectedSkill, onSelectSkill }) {
         <lineBasicMaterial color="#ff2432" transparent opacity={0.34} />
       </lineSegments>
 
-      {/* Floating Skill Nodes */}
       {nodes.map((node) => {
         const isHighlighted =
           activeCategoryId === 'all' || activeCategoryId === node.categoryId
@@ -132,7 +128,6 @@ function Constellation({ activeCategoryId, selectedSkill, onSelectSkill }) {
               />
             </mesh>
 
-            {/* Sharp Editorial Holographic Tag */}
             <Html
               distanceFactor={9.5}
               position={[0, 0.27, 0]}
@@ -197,7 +192,6 @@ export default function ArsenalScene3D({
         />
       </Canvas>
 
-      {/* Editorial Corner Telemetry */}
       <div className="pointer-events-none absolute top-4 left-4 flex items-center gap-2 bg-[#070609]/90 px-3 py-1.5 border border-[#ff2432]/40 text-[10px] font-mono-tech uppercase tracking-[0.22em] text-[#ff8b8b]">
         <span className="h-1.5 w-1.5 bg-[#ff2432] animate-pulse" />
         3D Hex Matrix · Drag to Orbit · Select Node

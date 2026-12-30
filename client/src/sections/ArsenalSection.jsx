@@ -1,11 +1,11 @@
 import { Suspense, lazy, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Cpu, ShieldCheck } from 'lucide-react'
-import { resumeData } from '../../data/resumeData'
-import { useMotionPreferences } from '../../hooks/useMotionPreferences'
-import { WebGLErrorBoundary } from '../ui/WebGLErrorBoundary'
+import { resumeData } from '../data/resumeData'
+import { useMotionPreferences } from '../hooks/useMotionPreferences'
+import { WebGLErrorBoundary } from '../components/ui/WebGLErrorBoundary'
 
-const ArsenalScene3D = lazy(() => import('../three/ArsenalScene3D'))
+const ArsenalScene3D = lazy(() => import('../components/three/ArsenalScene3D'))
 
 export function ArsenalSection() {
   const { useLightweight } = useMotionPreferences()
@@ -39,7 +39,6 @@ export function ArsenalSection() {
       />
 
       <div className="mx-auto max-w-7xl">
-        {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 border-b border-white/12 pb-6">
           <div className="max-w-3xl">
             <p className="font-mono-tech text-[11px] uppercase tracking-[0.3em] text-[#ff4d57]">
@@ -53,7 +52,6 @@ export function ArsenalSection() {
             </p>
           </div>
 
-          {/* Sharp Editorial Category Filters */}
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
@@ -83,7 +81,6 @@ export function ArsenalSection() {
           </div>
         </div>
 
-        {/* 3D Interactive Hex Matrix (Desktop) + Inspector */}
         {!useLightweight && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10 items-stretch">
             <div className="lg:col-span-8">
@@ -110,7 +107,6 @@ export function ArsenalSection() {
               </WebGLErrorBoundary>
             </div>
 
-            {/* Active Node Telemetry Panel */}
             <div className="lg:col-span-4 cinematic-glass cinematic-border-glow p-6 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between border-b border-white/10 pb-4">
@@ -179,7 +175,6 @@ export function ArsenalSection() {
           </div>
         )}
 
-        {/* Sharp Editorial Skill Matrix */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border border-white/12 divide-y md:divide-y-0 bg-[#08070b]/85">
           {visibleCategories.map((category, idx) => (
             <motion.div

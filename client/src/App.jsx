@@ -7,15 +7,15 @@ import { resumeData } from './data/resumeData'
 import { useMotionPreferences } from './hooks/useMotionPreferences'
 import { soundtrackEngine } from './utils/soundtrackEngine'
 import { CinematicHUD } from './components/ui/CinematicHUD'
-import { OpeningScene } from './components/sections/OpeningScene'
-import { HeroProtagonist } from './components/sections/HeroProtagonist'
-import { OriginStory } from './components/sections/OriginStory'
-import { ArsenalSection } from './components/sections/ArsenalSection'
-import { JourneySection } from './components/sections/JourneySection'
-import { MissionsSection } from './components/sections/MissionsSection'
-import { FoundationSection } from './components/sections/FoundationSection'
-import { BeyondWorkSection } from './components/sections/BeyondWorkSection'
-import { FinalScene } from './components/sections/FinalScene'
+import { OpeningScene } from './sections/OpeningScene'
+import { HeroProtagonist } from './sections/HeroProtagonist'
+import { OriginStory } from './sections/OriginStory'
+import { ArsenalSection } from './sections/ArsenalSection'
+import { JourneySection } from './sections/JourneySection'
+import { MissionsSection } from './sections/MissionsSection'
+import { FoundationSection } from './sections/FoundationSection'
+import { BeyondWorkSection } from './sections/BeyondWorkSection'
+import { FinalScene } from './sections/FinalScene'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -27,7 +27,6 @@ export function App() {
   const lenisRef = useRef(null)
   const spotlightRef = useRef(null)
 
-  // Initialize Lenis smooth scrolling synchronized with GSAP ScrollTrigger
   useEffect(() => {
     if (reducedMotion || showIntro) return
 
@@ -59,7 +58,6 @@ export function App() {
     }
   }, [reducedMotion, showIntro])
 
-  // Track active chapter for HUD & progress rail
   useEffect(() => {
     if (showIntro) return
     const sections = Array.from(document.querySelectorAll('section[data-chapter]'))
@@ -81,7 +79,6 @@ export function App() {
     return () => observer.disconnect()
   }, [showIntro])
 
-  // Subtle ambient cursor spotlight on desktop
   useEffect(() => {
     if (useLightweight) return
     const handlePointerMove = (e) => {
@@ -92,7 +89,6 @@ export function App() {
     return () => window.removeEventListener('pointermove', handlePointerMove)
   }, [useLightweight])
 
-  // Clean up Web Audio soundtrack on unmount
   useEffect(() => {
     return () => {
       soundtrackEngine.stop()
@@ -126,10 +122,8 @@ export function App() {
 
   return (
     <div className="relative min-h-screen bg-[#050507] text-[#eceef2]">
-      {/* Subtle Film Grain Overlay */}
       <div className="film-grain" aria-hidden="true" />
 
-      {/* Desktop Ambient Crimson Mouse Spotlight */}
       {!useLightweight && (
         <div
           ref={spotlightRef}
@@ -138,12 +132,10 @@ export function App() {
         />
       )}
 
-      {/* Opening Scene Studio Ident Overlay */}
       <AnimatePresence>
         {showIntro && <OpeningScene onComplete={handleIntroComplete} />}
       </AnimatePresence>
 
-      {/* Persistent Cinematic HUD */}
       {!showIntro && (
         <CinematicHUD
           activeChapter={activeChapter}
@@ -154,7 +146,6 @@ export function App() {
         />
       )}
 
-      {/* Main Storyline */}
       <main aria-label={`${resumeData.brand.title} — ${resumeData.brand.subtitle}`}>
         <HeroProtagonist
           onExplore={() => handleNavigate('origin')}

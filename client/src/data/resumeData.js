@@ -9,7 +9,6 @@ export const resumeData = {
     email: 'mahimonpm@gmail.com',
     phone: '+91 9744920621',
     resumePdfPath: '/Mahimon_PM_Resume.pdf',
-    // Optional social links — populate when supplied by the résumé owner
     socials: {
       linkedin: '',
       github: '',

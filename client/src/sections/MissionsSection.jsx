@@ -3,8 +3,8 @@ import { AnimatePresence, motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowUpRight, CheckCircle2, Film, X } from 'lucide-react'
-import { resumeData } from '../../data/resumeData'
-import { useMotionPreferences } from '../../hooks/useMotionPreferences'
+import { resumeData } from '../data/resumeData'
+import { useMotionPreferences } from '../hooks/useMotionPreferences'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -20,7 +20,6 @@ function MissionPosterArt({ artType }) {
               <stop offset="100%" stopColor="#7f1d1d" stopOpacity="0.15" />
             </linearGradient>
           </defs>
-          {/* Three monolith server silhouettes */}
           <rect x="82" y="34" width="48" height="156" fill="#0d0a0d" stroke="#ff2432" strokeOpacity="0.45" />
           <rect x="103" y="48" width="6" height="128" fill="#ff2432" fillOpacity="0.85" />
           <rect x="150" y="20" width="60" height="170" fill="#100b0e" stroke="url(#entRed)" strokeWidth="1.4" />
@@ -73,10 +72,7 @@ function MissionPosterArt({ artType }) {
           <path d="M 48 164 L 112 132 L 166 144 L 230 84 L 312 52" fill="none" stroke="#ff2432" strokeWidth="2.5" />
           <path d="M 48 164 L 112 132 L 166 144 L 230 84 L 312 52 L 312 178 L 48 178 Z" fill="#ff2432" fillOpacity="0.14" />
           {[
-            [112, 132],
-            [166, 144],
-            [230, 84],
-            [312, 52],
+            [112, 132], [166, 144], [230, 84], [312, 52],
           ].map(([cx, cy], idx) => (
             <rect key={idx} x={cx - 4} y={cy - 4} width="8" height="8" fill="#ff6b74" />
           ))}
@@ -92,10 +88,8 @@ function MissionPosterArt({ artType }) {
             <line key={y} x1="44" y1={y} x2="140" y2={y} stroke="#fca5a5" strokeOpacity="0.28" />
           ))}
           <line x1="92" y1="54" x2="92" y2="166" stroke="#fca5a5" strokeOpacity="0.28" />
-
           <path d="M 152 110 L 210 110" stroke="#ff2432" strokeWidth="2.2" strokeDasharray="5 4" />
           <polygon points="212,104 224,110 212,116" fill="#ff2432" />
-
           <ellipse cx="274" cy="74" rx="42" ry="14" fill="#ff2432" fillOpacity="0.24" stroke="#ff4d57" strokeOpacity="0.75" />
           <path d="M 232 74 L 232 146 A 42 14 0 0 0 316 146 L 316 74" fill="#ff2432" fillOpacity="0.08" stroke="#ff4d57" strokeOpacity="0.6" />
           <ellipse cx="274" cy="110" rx="42" ry="14" fill="none" stroke="#ff4d57" strokeOpacity="0.35" />
@@ -107,9 +101,7 @@ function MissionPosterArt({ artType }) {
   const art = configs[artType] || configs.enterprise
 
   return (
-    <div
-      className={`relative h-52 sm:h-60 w-full overflow-hidden bg-gradient-to-br ${art.gradient} border border-white/12`}
-    >
+    <div className={`relative h-52 sm:h-60 w-full overflow-hidden bg-gradient-to-br ${art.gradient} border border-white/12`}>
       {art.svg}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070609] via-transparent to-transparent" />
     </div>
@@ -173,7 +165,6 @@ export function MissionsSection() {
             : 'min-h-screen flex flex-col justify-center py-20'
         }`}
       >
-        {/* Editorial Cinema Header */}
         <div className={`${useLightweight ? 'max-w-7xl mx-auto mb-10' : 'px-8 lg:px-16 mb-10 max-w-7xl'}`}>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/12 pb-5">
             <div>
@@ -191,7 +182,6 @@ export function MissionsSection() {
           </div>
         </div>
 
-        {/* Editorial Cinema Poster Track (Image 1 sharp hairline frames + rotated vertical tags) */}
         <div
           ref={trackRef}
           className={
@@ -215,13 +205,11 @@ export function MissionsSection() {
               className="group relative shrink-0 w-[315px] sm:w-[375px] lg:w-[415px] snap-center cinematic-glass border border-white/15 hover:border-[#ff2432] p-5 sm:p-6 flex flex-col justify-between transition-all duration-500 hover:-translate-y-2 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff2432]"
             >
               <div>
-                {/* Top Editorial Billing */}
                 <div className="flex items-center justify-between text-[10px] font-mono-tech uppercase tracking-[0.24em] text-[#ff4d57] mb-4 pb-2.5 border-b border-white/10">
                   <span>{mission.code}</span>
                   <span className="text-[#8d95a3]">{mission.genre}</span>
                 </div>
 
-                {/* Poster Visual with Vertical Side Label (Image 1 signature detail) */}
                 <div className="relative flex gap-3">
                   <div className="hidden sm:flex flex-col items-center justify-between py-2 text-[9px] font-mono-tech uppercase tracking-[0.26em] text-[#7c8492] border-r border-white/10 pr-2.5">
                     <span className="writing-vertical text-[#ff4d57]">{mission.code}</span>
@@ -232,7 +220,6 @@ export function MissionsSection() {
                   </div>
                 </div>
 
-                {/* Condensed Cinema Poster Title */}
                 <div className="mt-5">
                   <p className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#8d95a3]">
                     {mission.organization}
@@ -246,7 +233,6 @@ export function MissionsSection() {
                 </div>
               </div>
 
-              {/* Poster Credits Footer */}
               <div className="mt-6 pt-4 border-t border-white/12">
                 <div className="flex flex-wrap gap-1.5 mb-4">
                   {mission.technologies.slice(0, 4).map((tech) => (
@@ -268,7 +254,6 @@ export function MissionsSection() {
         </div>
       </div>
 
-      {/* Expandable Sharp Editorial Mission Dossier Modal */}
       <AnimatePresence>
         {selectedMission && (
           <motion.div

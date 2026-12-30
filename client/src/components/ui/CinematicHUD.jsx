@@ -23,10 +23,8 @@ export function CinematicHUD({
 
   return (
     <>
-      {/* Editorial Top Bar with Hairline Rule (inspired by Image 1) */}
       <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-8 pt-4 pb-3 bg-gradient-to-b from-[#050507]/95 via-[#050507]/70 to-transparent pointer-events-none">
         <div className="mx-auto max-w-7xl flex items-center justify-between gap-4 border-b border-white/12 pb-3">
-          {/* Corner-Bracketed Stacked Monogram */}
           <button
             type="button"
             onClick={() => onNavigate('protagonist')}
@@ -50,7 +48,6 @@ export function CinematicHUD({
             </div>
           </button>
 
-          {/* Controls */}
           <div className="pointer-events-auto flex items-center gap-2">
             <button
               type="button"
@@ -99,7 +96,6 @@ export function CinematicHUD({
         </div>
       </header>
 
-      {/* Left-Edge Editorial Vertical Info Strip (Desktop, inspired by Image 1) */}
       <aside
         aria-hidden="true"
         className="fixed left-5 top-1/2 -translate-y-1/2 z-40 hidden 2xl:flex flex-col items-center gap-5 text-[10px] font-mono-tech uppercase tracking-[0.28em] text-[#7c8492]"
@@ -109,7 +105,6 @@ export function CinematicHUD({
         <span className="writing-vertical text-[#ff4d57]">KERALA · IN</span>
       </aside>
 
-      {/* Right-Edge Vertical Chapter Progress Rail (Desktop) */}
       <nav
         aria-label="Chapter progress"
         className="fixed right-5 top-1/2 -translate-y-1/2 z-40 hidden xl:flex flex-col items-end gap-3"
@@ -145,7 +140,6 @@ export function CinematicHUD({
         })}
       </nav>
 
-      {/* Sharp Editorial Chapter Index Drawer */}
       <AnimatePresence>
         {drawerOpen && (
           <motion.div

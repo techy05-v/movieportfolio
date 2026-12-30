@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { GraduationCap } from 'lucide-react'
-import { resumeData } from '../../data/resumeData'
+import { resumeData } from '../data/resumeData'
 
 export function FoundationSection() {
   return (
@@ -27,7 +27,6 @@ export function FoundationSection() {
           </p>
         </div>
 
-        {/* Sharp Editorial Timeline Grid */}
         <div className="relative">
           <div
             aria-hidden="true"

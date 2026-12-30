@@ -1,47 +1,37 @@
 import { motion } from 'framer-motion'
 
-/**
- * Sculpted brushed-steel & glowing crimson "M" studio monogram emblem.
- * Supports animated shard convergence mode (for OpeningScene) or static crisp HUD icon mode.
- */
 export function MonogramEmblem({ className = 'h-36 w-44', animated = false }) {
   const facets = [
-    // Left outer brushed-steel leg (flared outward with angled bottom cut)
     {
       d: 'M36 22 L76 58 L62 162 L24 142 Z',
       fill: 'url(#steelLeft)',
       stroke: 'url(#chromeEdge)',
       initial: { x: -110, y: 70, rotate: -14 },
     },
-    // Right outer brushed-steel leg (flared outward with bright upper-right specular highlight)
     {
       d: 'M204 22 L164 58 L178 162 L216 142 Z',
       fill: 'url(#steelRight)',
       stroke: 'url(#chromeEdge)',
       initial: { x: 110, y: 70, rotate: 14 },
     },
-    // Left inner glowing crimson V-facet
     {
       d: 'M36 22 L120 88 L120 132 L68 78 Z',
       fill: 'url(#crimsonInnerLeft)',
       stroke: '#ff6b74',
       initial: { x: -65, y: -95, rotate: 18 },
     },
-    // Right inner glowing crimson V-facet
     {
       d: 'M204 22 L120 88 L120 132 L172 78 Z',
       fill: 'url(#crimsonInnerRight)',
       stroke: '#ffffff',
       initial: { x: 65, y: -95, rotate: -18 },
     },
-    // Bright specular bevel highlight along upper-right blade edge
     {
       d: 'M204 22 L120 88 L120 96 L196 34 Z',
       fill: 'url(#specularGlint)',
       stroke: 'none',
       initial: { x: 40, y: -60, rotate: 0 },
     },
-    // Red lower-inner rim glow accents
     {
       d: 'M68 148 L74 166 L62 162 Z',
       fill: '#ff2432',
